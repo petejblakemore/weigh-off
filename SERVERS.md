@@ -215,3 +215,22 @@ is the record that makes it so.
 7. **In the tunnel route, service type is HTTP not HTTPS** → `localhost:8770`. The box
    speaks plain HTTP internally; Cloudflare adds the public HTTPS. Selecting HTTPS there
    causes a 502.
+
+
+#### Weigh Off backups
+- Script:  /opt/weigh-off-server/deploy/backup.sh  (safe .backup + integrity check + gzip, keeps 30)
+- Timer:   weigh-off-backup.timer → nightly 03:30 (Persistent=true)
+- Runs as: weighoff  (NOT pete — SQLite .backup needs write access by the DB's owner)
+- Output:  /opt/weigh-off-server/backups/  (local, gitignored)
+- NAS:     copy to /mnt/puffin-cmms-backups is BEST-EFFORT and currently FAILS (perms).
+           Non-fatal by design — logs a WARNING, local backup always succeeds.
+
+TODO (post-Friday): enable the NAS copy properly —
+- CIFS mount is gid=pete (see /etc/fstab), so weighoff can't write.
+- Fix: shared `backup` group (add pete + weighoff), fstab gid=backup + file_mode=0664,dir_mode=0775, remount, test BOTH apps.
+
+⚠️ Backup gotchas (2026-08-19):
+- MUST run as weighoff, not pete → else "attempt to write a readonly database" (WAL lock next to source DB).
+- Don't edit scripts with plain `sudo nano` — saves as root, breaks weighoff ownership. Use `sudo -u weighoff nano`.
+- Test a timer with `sudo systemctl start <unit>` (runs as the real user), not just the script by hand.
+
