@@ -1,0 +1,10 @@
+[Unit]
+Description=Weigh Off database backup (local + NAS)
+Wants=network-online.target
+After=network-online.target remote-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/weighoff-backup
+Nice=10
+IOSchedulingClass=idle
