@@ -7,7 +7,7 @@ set -euo pipefail
 
 SRC=/opt/weigh-off-server/weighoff.db
 LOCAL_DIR=/home/pete/backups/weigh-off
-NAS_MOUNT=/mnt/puffin-cmms-backups
+NAS_MOUNT=/mnt/puffin-backups
 NAS_DIR=$NAS_MOUNT/weigh-off
 LOCAL_KEEP_DAYS=14
 NAS_KEEP_DAYS=90
