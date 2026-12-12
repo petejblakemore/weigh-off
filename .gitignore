@@ -19,3 +19,7 @@ __pycache__/
 
 # OS noise
 .DS_Store
+
+# Backup snapshots
+backups/
+*.db.gz
